@@ -1,0 +1,28 @@
+# bin
+/cmd/tui/tui
+/cmd/server/server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# dependencies
+vendor/
+
+# env
+.env
+.env.local
+
+# IDE temp files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# log's tests
+*.log
+coverage.txt

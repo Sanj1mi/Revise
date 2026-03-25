@@ -1,0 +1,22 @@
+-- +goose Up
+CREATE TABLE IF NOT EXISTS accounts (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  iban TEXT UNIQUE NOT NULL,
+  balance DECIMAL(15,2) DEFAULT 0.00,
+  currency VARCHAR(3) NOT NULL DEFAULT 'BYN',
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS cards (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  account_id UUID NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  number VARCHAR(16) UNIQUE NOT NULL,
+  cvv VARCHAR(3) NOT NULL,
+  exp_date TIMESTAMP NOT NULL,
+  is_active BOOLEAN DEFAULT true
+);
+
+-- +goose Down
+DROP TABLE IF EXISTS cards;
+DROP TABLE IF EXISTS accounts;
