@@ -2,18 +2,11 @@ package auth
 
 import (
 	"context"
-	"errors"
 	"time"
 
 	"revise/pkg/jwt"
 
 	"golang.org/x/crypto/bcrypt"
-)
-
-var (
-	ErrUserAlreadyExists  = errors.New("current user already exists  (_-_)")
-	ErrInvalidCredentials = errors.New("invalid login or pass (_-_)")
-	ErrPasswordConfirm    = errors.New("password's dnt match (_-_)")
 )
 
 type Service struct {

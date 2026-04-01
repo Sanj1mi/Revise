@@ -15,6 +15,7 @@ func NewHandler(s Service) *Handler {
 	}
 }
 
+// CreateAccount - connect u signed to bank acc
 func (h *Handler) CreateAccount(c *fiber.Ctx) error {
 	userID, ok := c.Locals("user_id").(string)
 	if !ok {
@@ -46,6 +47,7 @@ func (h *Handler) CreateAccount(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusCreated).JSON(res)
 }
 
+// IssueCard - Get new card
 func (h *Handler) IssueCard(c *fiber.Ctx) error {
 	userID, ok := c.Locals("user_id").(string)
 	if !ok {
@@ -77,6 +79,7 @@ func (h *Handler) IssueCard(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusCreated).JSON(res)
 }
 
+// Transfer - transfer between 2 users
 func (h *Handler) Transfer(c *fiber.Ctx) error {
 	userID, ok := c.Locals("user_id").(string)
 	if !ok {
@@ -109,6 +112,7 @@ func (h *Handler) Transfer(c *fiber.Ctx) error {
 	})
 }
 
+// GetProfile - user info
 func (h *Handler) GetProfile(c *fiber.Ctx) error {
 	userID, ok := c.Locals("user_id").(string)
 	if !ok {

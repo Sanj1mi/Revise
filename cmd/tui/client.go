@@ -72,3 +72,11 @@ func (c *APIClient) Login(login, password string) (string, error) {
 
 	return res.Token, nil
 }
+
+func (c *APIClient) CreateAccount(currency string) error {
+	type CreateAccResponse struct {
+		Currency string `json:"currency"`
+	}
+
+	var res CreateAccResponse
+}
